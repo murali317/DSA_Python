@@ -1,11 +1,11 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        # time - O(n)
+        # time - O(n log n)
         # space - O(n)
         # return sorted(s) == sorted(t)
 
         # time - O(n)
-        # space - O(n)
+        # space - O(k) - for unicode chars count but for this question it is O(1) as the constraints are only lowercase english letter which are maximum 26.
         # from collections import Counter
         # c = Counter(s)
         # d = Counter(t)
@@ -15,6 +15,8 @@ class Solution:
         # time - O(n) space - O(n)
 
         from collections import defaultdict
+        if len(s) != len(t):
+            return False
         hashmap = defaultdict(int) # dont use hashmap = {} since it raises keyError
         # defaultdict(int) means the default value will be 0
         for i in s:
